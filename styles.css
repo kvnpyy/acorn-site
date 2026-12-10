@@ -961,6 +961,124 @@ h2 {
   padding-bottom: 2.5rem;
 }
 
+.support-hero {
+  background: linear-gradient(to bottom, 
+    color-mix(in srgb, var(--sheet) 60%, transparent) 0%, 
+    transparent 100%
+  );
+}
+
+.support-hero-grid {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 3rem;
+  align-items: center;
+}
+
+.support-hero-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 10rem;
+  height: 10rem;
+  border-radius: 1.5rem;
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  padding: 1.5rem;
+}
+
+.support-icon {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.support-section-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 2.35rem 0 0.85rem;
+}
+
+.support-section-header:first-child {
+  margin-top: 0;
+}
+
+.support-icon-wrap {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex-shrink: 0;
+  border-radius: 0.75rem;
+  background: var(--oak);
+  color: var(--cream);
+}
+
+.support-icon-wrap svg {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+.support-section-header h2 {
+  margin: 0;
+}
+
+.support-info-card {
+  margin: 1.5rem 0;
+  padding: 1.35rem 1.45rem;
+  background: color-mix(in srgb, var(--sheet) 85%, transparent);
+  border: 1px solid var(--rule);
+  border-radius: 0.95rem;
+}
+
+.support-info-card h3 {
+  margin-top: 0;
+}
+
+.support-info-card p,
+.support-info-card ul {
+  margin-bottom: 0;
+}
+
+.support-info-card ul {
+  margin-top: 0.75rem;
+}
+
+.support-faq-item {
+  margin: 1.75rem 0;
+  padding-bottom: 1.75rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.support-faq-item:last-of-type {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.support-faq-item h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 0 0 0.6rem;
+}
+
+.support-faq-item h3 svg {
+  width: 1.35rem;
+  height: 1.35rem;
+  flex-shrink: 0;
+  color: var(--copper);
+}
+
+.support-faq-item p:first-of-type {
+  margin-top: 0;
+}
+
+.support-faq-item p:last-child,
+.support-faq-item ul:last-child {
+  margin-bottom: 0;
+}
+
 .legal-page h1 {
   max-width: 12ch;
   font-size: clamp(2.8rem, 6vw, 4.4rem);
@@ -1013,6 +1131,18 @@ h2 {
 .prose a {
   color: var(--ink);
   text-underline-offset: 0.18em;
+}
+
+.prose .btn {
+  color: inherit;
+}
+
+.prose .btn-primary {
+  color: var(--cream);
+}
+
+.prose .btn-primary:hover {
+  color: var(--cream);
 }
 
 .toc {
@@ -1368,6 +1498,19 @@ h2 {
   transform: translateX(-50%) translateY(0);
 }
 
+@media (max-width: 860px) {
+  .support-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  .support-hero-visual {
+    justify-self: center;
+    width: 8rem;
+    height: 8rem;
+  }
+}
+
 @media (max-width: 520px) {
   .actions {
     flex-direction: column;
@@ -1380,5 +1523,11 @@ h2 {
 
   .hero-notes {
     border-radius: 0.85rem;
+  }
+
+  .support-section-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
   }
 }
