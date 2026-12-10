@@ -6,11 +6,11 @@ let cachedRelease = null;
 let cachedAt = 0;
 
 const FALLBACK = {
-  version: "0.1.18",
+  version: "0.1.28",
   macUrl:
-    "https://github.com/kvnpyy/acorn-releases/releases/download/v0.1.18/Acorn_0.1.18_aarch64.dmg",
+    "https://github.com/kvnpyy/acorn-releases/releases/download/v0.1.28/Acorn_0.1.28_aarch64.dmg",
   winUrl:
-    "https://github.com/kvnpyy/acorn-releases/releases/download/v0.1.18/Acorn_0.1.18_x64-setup.exe",
+    "https://github.com/kvnpyy/acorn-releases/releases/download/v0.1.28/Acorn_0.1.28_x64-setup.exe",
 };
 
 function assetFor(release, platform) {
@@ -291,6 +291,8 @@ export default {
       url.pathname === "/" ||
       url.pathname === "/index.html" ||
       url.pathname === "/r.html" ||
+      url.pathname === "/support" ||
+      url.pathname === "/support.html" ||
       url.pathname === "/llms.txt"
     ) {
       return serveVersionedAsset(request, env, await getRelease());
