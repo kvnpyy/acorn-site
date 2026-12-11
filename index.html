@@ -20,7 +20,7 @@
     <link rel="preload" href="/images/acorn-icon.png" as="image" />
     <link rel="preload" href="/images/wordmark.png" as="image" />
     <link rel="preload" href="/images/poster.webp" as="image" />
-    <link rel="stylesheet" href="/styles.css?v=25" />
+    <link rel="stylesheet" href="/styles.css?v=26" />
     <meta property="og:site_name" content="Acorn" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:title" content="Acorn — Local meeting notes. Live Ask." />
@@ -263,32 +263,53 @@
           </div>
 
           <div class="hero-pin">
-            <div class="hero-stage" data-hero-frame aria-hidden="true">
-              <img
-                class="hero-notes"
-                src="/images/poster.webp"
-                alt=""
-                width="1356"
-                height="1160"
-                fetchpriority="high"
-              />
-              <video
-                class="hero-call"
-                data-hero-call
-                autoplay
-                muted
-                loop
-                playsinline
-                webkit-playsinline
-                preload="auto"
-                poster="/images/acorn-hero-poster.jpg"
-                width="736"
-                height="400"
-                disablepictureinpicture
-                disableremoteplayback
+            <div class="hero-stage" data-hero-frame>
+              <div aria-hidden="true">
+                <img
+                  class="hero-notes"
+                  src="/images/poster.webp"
+                  alt=""
+                  width="1356"
+                  height="1160"
+                  fetchpriority="high"
+                />
+                <video
+                  class="hero-call"
+                  data-hero-call
+                  autoplay
+                  muted
+                  loop
+                  playsinline
+                  webkit-playsinline
+                  preload="auto"
+                  poster="/images/acorn-hero-poster.jpg"
+                  width="736"
+                  height="400"
+                  disablepictureinpicture
+                  disableremoteplayback
+                >
+                  <source
+                    src="/images/acorn-hero.mp4?v=2"
+                    type="video/mp4"
+                    media="(prefers-reduced-motion: no-preference)"
+                  />
+                </video>
+              </div>
+              <button
+                type="button"
+                class="call-play"
+                data-call-play
+                aria-label="Play the meeting video"
               >
-                <source src="/images/acorn-hero.mp4?v=2" type="video/mp4" />
-              </video>
+                <span class="call-play-face">
+                  <svg class="call-play-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path fill="currentColor" d="M9.2 6.8v10.4L17.6 12 9.2 6.8z"/>
+                  </svg>
+                  <svg class="call-pause-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path fill="currentColor" d="M7.6 6.5h3.1v11H7.6v-11zm5.7 0h3.1v11h-3.1v-11z"/>
+                  </svg>
+                </span>
+              </button>
             </div>
           </div>
 
@@ -431,8 +452,27 @@
               disablepictureinpicture
               disableremoteplayback
             >
-              <source src="/images/meeting-2.mp4" type="video/mp4" />
+              <source
+                src="/images/meeting-2.mp4"
+                type="video/mp4"
+                media="(prefers-reduced-motion: no-preference)"
+              />
             </video>
+            <button
+              type="button"
+              class="call-play"
+              data-call-play
+              aria-label="Play the Live Ask video"
+            >
+              <span class="call-play-face">
+                <svg class="call-play-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path fill="currentColor" d="M9.2 6.8v10.4L17.6 12 9.2 6.8z"/>
+                </svg>
+                <svg class="call-pause-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path fill="currentColor" d="M7.6 6.5h3.1v11H7.6v-11zm5.7 0h3.1v11h-3.1v-11z"/>
+                </svg>
+              </span>
+            </button>
           </div>
           <img
             class="cta-mascot"
@@ -606,6 +646,6 @@
         </nav>
       </div>
     </footer>
-    <script src="/script.js?v=21"></script>
+    <script src="/script.js?v=22"></script>
   </body>
 </html>

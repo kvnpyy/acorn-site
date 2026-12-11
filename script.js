@@ -37,6 +37,11 @@
   function bindLoop(frame, video, src) {
     if (!frame || !video) return;
     var source = video.querySelector("source");
+    var button = frame.querySelector("[data-call-play]");
+    var playLabel = button ? button.getAttribute("aria-label") : "";
+    var pauseLabel = playLabel.replace(/^Play/, "Pause");
+    var manual = false;
+    var wantPlay = false;
 
     function armVideo() {
       video.muted = true;
@@ -45,7 +50,6 @@
       video.setAttribute("muted", "");
       video.setAttribute("playsinline", "");
       video.setAttribute("webkit-playsinline", "");
-      if (source) source.removeAttribute("media");
     }
 
     function tryPlay() {
@@ -59,27 +63,73 @@
       }
     }
 
-    function sync() {
+    function setManualButton(playing) {
+      if (!button) return;
+      button.classList.toggle("is-playing", playing);
+      button.setAttribute("aria-label", playing ? pauseLabel : playLabel);
+    }
+
+    function holdManual() {
+      wantPlay = false;
+      video.autoplay = false;
+      video.removeAttribute("autoplay");
+      video.pause();
+      if (video.classList.contains("ask-call") && !video.getAttribute("poster")) {
+        video.setAttribute("poster", "/images/meeting-2-poster.jpg");
+      }
+      frame.classList.remove("is-live");
+      video.setAttribute("aria-hidden", "true");
+      setManualButton(false);
+    }
+
+    function startManual() {
+      wantPlay = true;
       armVideo();
+      video.autoplay = false;
+      video.removeAttribute("autoplay");
+      var blocked = source && source.hasAttribute("media");
+      if (source) source.removeAttribute("media");
+      video.preload = "auto";
+      function go() {
+        if (!wantPlay || heroCanPlay()) return;
+        var play = video.play();
+        if (play && play.catch) {
+          play.catch(function () {
+            if (!wantPlay || !heroCanPlay()) setManualButton(false);
+          });
+        }
+      }
+      if (blocked && video.readyState < 2) {
+        video.addEventListener("canplay", function onReady() {
+          video.removeEventListener("canplay", onReady);
+          go();
+        });
+        video.load();
+        return;
+      }
+      go();
+    }
+
+    function sync() {
       if (heroCanPlay()) {
+        var fromManual = manual;
+        manual = false;
+        video.removeAttribute("aria-hidden");
+        if (button) button.classList.remove("is-playing");
+        armVideo();
         video.preload = video.getAttribute("preload") || "auto";
         if (source && source.getAttribute("src") !== src) {
           source.setAttribute("src", src);
           video.load();
+        } else if (fromManual && !video.currentSrc) {
+          video.load();
         }
         if (video.readyState >= 2) frame.classList.add("is-live");
         tryPlay();
-      } else {
-        video.pause();
-        video.removeAttribute("autoplay");
-        video.preload = "none";
-        if (video.currentSrc) {
-          if (source) source.removeAttribute("src");
-          video.removeAttribute("src");
-          video.load();
-        }
-        frame.classList.remove("is-live");
+        return;
       }
+      manual = true;
+      holdManual();
     }
 
     video.addEventListener("loadeddata", function () {
@@ -89,10 +139,25 @@
     video.addEventListener("canplay", tryPlay);
     video.addEventListener("playing", function () {
       if (heroCanPlay()) frame.classList.add("is-live");
+      else setManualButton(true);
     });
     video.addEventListener("pause", function () {
-      if (!heroCanPlay()) frame.classList.remove("is-live");
+      if (!heroCanPlay()) {
+        frame.classList.remove("is-live");
+        setManualButton(false);
+      }
     });
+
+    if (button) {
+      button.addEventListener("click", function () {
+        if (heroCanPlay()) return;
+        if (video.paused || video.ended) startManual();
+        else {
+          wantPlay = false;
+          video.pause();
+        }
+      });
+    }
 
     document.addEventListener("touchstart", tryPlay, { once: true, passive: true });
     document.addEventListener("visibilitychange", function () {

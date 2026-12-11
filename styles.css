@@ -458,6 +458,80 @@ a {
   opacity: 1;
 }
 
+.call-play {
+  display: none;
+  place-items: center;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--cream);
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.hero-stage > .call-play {
+  position: absolute;
+  z-index: 4;
+  right: 0;
+  bottom: 2.5%;
+  width: 56%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
+.call-play-face {
+  display: grid;
+  place-items: center;
+  width: 3.35rem;
+  height: 3.35rem;
+  border-radius: 999px;
+  background: var(--oak);
+  color: var(--cream);
+  border: 2px solid var(--cream);
+  box-shadow:
+    0 1px 0 rgba(255, 250, 242, 0.28) inset,
+    0 14px 28px -16px rgba(26, 21, 16, 0.9);
+}
+
+.call-play-face svg {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.call-play-face .call-play-icon {
+  display: block;
+  margin-left: 0.12rem;
+}
+
+.call-play-face .call-pause-icon {
+  display: none;
+}
+
+.call-play.is-playing {
+  align-items: end;
+  padding-bottom: 0.65rem;
+}
+
+.call-play.is-playing .call-play-face {
+  width: 2.55rem;
+  height: 2.55rem;
+}
+
+.call-play.is-playing .call-play-face .call-play-icon {
+  display: none;
+}
+
+.call-play.is-playing .call-play-face .call-pause-icon {
+  display: block;
+  margin-left: 0;
+}
+
+.call-play:hover .call-play-face,
+.call-play:focus-visible .call-play-face {
+  background: var(--oak-hover);
+}
+
 .kicker {
   display: inline-flex;
   align-items: center;
@@ -747,6 +821,19 @@ h2 {
 
 .ask-visual.is-live .ask-call {
   opacity: 1;
+}
+
+.ask-visual > .call-play {
+  position: absolute;
+  z-index: 4;
+  right: 0;
+  top: 50%;
+  bottom: auto;
+  width: auto;
+  height: 94%;
+  max-height: 22rem;
+  aspect-ratio: 1080 / 1620;
+  transform: translateY(-50%);
 }
 
 .ask-visual.is-live + .cta-mascot {
@@ -1331,7 +1418,8 @@ h2 {
   }
 
   .hero-call,
-  .hero-stage.is-live .hero-call {
+  .hero-stage.is-live .hero-call,
+  .hero-stage > .call-play {
     width: 70%;
     right: 0;
     bottom: auto;
@@ -1345,11 +1433,20 @@ h2 {
     padding: 1.45rem 40% 1.45rem 1.35rem;
   }
 
+  .ask-visual.is-live .ask-call,
+  .ask-visual > .call-play {
+    height: 90%;
+    max-height: 16rem;
+  }
+
   .ask-visual.is-live .ask-call {
     display: block;
     opacity: 1;
-    height: 90%;
-    max-height: 16rem;
+  }
+
+  .call-play-face {
+    width: 3rem;
+    height: 3rem;
   }
 
   .ask-visual.is-live + .cta-mascot {
@@ -1383,14 +1480,52 @@ h2 {
     transform: none !important;
   }
 
-  .hero-call,
-  .ask-call {
-    display: none !important;
-    opacity: 0 !important;
+  .hero-notes {
+    width: 88%;
   }
 
-  .ask-visual.is-live + .cta-mascot {
+  .hero-call,
+  .ask-call {
     display: block;
+    opacity: 1;
+  }
+
+  .ask-call {
+    background: #111 url("/images/meeting-2-poster.jpg") center / cover no-repeat;
+  }
+
+  .ask-visual {
+    margin-bottom: 0.75rem;
+  }
+
+  .ask-visual .ask-panel {
+    width: 100%;
+    min-height: 18.75rem;
+    padding: 1.75rem 42% 1.75rem 1.7rem;
+  }
+
+  .ask-visual + .cta-mascot {
+    display: none;
+  }
+
+  .call-play {
+    display: grid;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) and (max-width: 699px) {
+  .hero-notes {
+    width: 92%;
+  }
+
+  .ask-visual .ask-panel {
+    min-height: 15.5rem;
+    padding: 1.45rem 40% 1.45rem 1.35rem;
+  }
+
+  .ask-call {
+    height: 90%;
+    max-height: 16rem;
   }
 }
 
