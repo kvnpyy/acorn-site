@@ -6,11 +6,13 @@
     <title>Not found — Acorn</title>
     <meta name="robots" content="noindex, nofollow" />
     <meta name="description" content="This page is not on useacorn.app." />
-    <meta name="theme-color" content="#f3eadc" />
+    <meta name="theme-color" content="#f6f0e5" />
     <meta name="color-scheme" content="light" />
     <link rel="icon" href="/images/favicon.png" type="image/png" />
     <link rel="apple-touch-icon" href="/images/apple-touch.png" />
-    <link rel="stylesheet" href="/styles.css?v=22" />
+    <link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/styles.css?v=27" />
   </head>
   <body class="error-page">
     <a class="skip" href="#main">Skip to content</a>
@@ -44,18 +46,22 @@
       </div>
     </header>
     <main id="main" class="wrap hero">
-      <img
-        class="error-mascot"
-        src="/images/squirrel.png"
-        alt=""
-        width="420"
-        height="497"
-      />
-      <p class="kicker">404</p>
-      <h1>This page isn’t here.</h1>
-      <p class="lede">Head home to download Acorn.</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="/">Back to Acorn</a>
+      <div class="error-grid">
+        <p class="error-code"><span class="visually-hidden">Error </span>404</p>
+        <div class="error-copy">
+          <img
+            class="error-mascot"
+            src="/images/squirrel.png"
+            alt=""
+            width="420"
+            height="497"
+          />
+          <h1>This page isn’t here.</h1>
+          <p class="lede">Head home to download Acorn.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="/">Back to Acorn</a>
+          </div>
+        </div>
       </div>
     </main>
     <footer class="site-footer">

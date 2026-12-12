@@ -9,16 +9,17 @@
       name="description"
       content="Someone invited you to Acorn — local meeting notes with live transcription. Download for Mac, then enter the share code in Settings → Acorn Pro."
     />
-    <meta name="theme-color" content="#f3eadc" />
+    <meta name="theme-color" content="#f6f0e5" />
     <meta name="color-scheme" content="light" />
     <meta name="application-name" content="Acorn" />
     <link rel="icon" href="/images/favicon.png" type="image/png" />
     <link rel="apple-touch-icon" href="/images/apple-touch.png" />
-    <link rel="preload" href="/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/source-sans.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/images/acorn-icon.png" as="image" />
     <link rel="preload" href="/images/wordmark.png" as="image" />
-    <link rel="stylesheet" href="/styles.css?v=24" />
+    <link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/styles.css?v=27" />
     <meta property="og:site_name" content="Acorn" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:title" content="You’ve been invited to Acorn" />
@@ -176,10 +177,10 @@
       </section>
 
       <section class="wrap invite-hero invite-invalid" data-invite-view="invalid" aria-labelledby="download-title">
-        <div class="notice">
+        <div class="notice invite-notice">
           <p>That invite link isn’t valid. You can still download Acorn.</p>
         </div>
-        <p class="kicker"><span class="dot pulse" aria-hidden="true"></span> Beta</p>
+        <p class="kicker">Beta</p>
         <h1 id="download-title">Local meeting notes.<br /><em>Live Ask.</em></h1>
         <p class="lede">
           No bot in the call. Notes stay on your machine. AI via keys you
