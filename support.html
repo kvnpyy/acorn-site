@@ -8,16 +8,16 @@
       name="description"
       content="Get help with Acorn. Contact support, find answers to common questions, and learn where to report issues."
     />
-    <meta name="theme-color" content="#f3eadc" />
+    <meta name="theme-color" content="#f6f0e5" />
     <meta name="color-scheme" content="light" />
     <meta name="application-name" content="Acorn" />
     <meta name="apple-mobile-web-app-title" content="Acorn" />
     <link rel="canonical" href="https://useacorn.app/support.html" />
     <link rel="icon" href="/images/favicon.png" type="image/png" />
     <link rel="apple-touch-icon" href="/images/apple-touch.png" />
-    <link rel="preload" href="/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/source-sans.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/styles.css?v=25" />
+    <link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/styles.css?v=27" />
     <meta property="og:site_name" content="Acorn" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:title" content="Support — Acorn" />
@@ -80,56 +80,39 @@
     </header>
 
     <main id="main">
-      <section class="hero support-hero">
-        <div class="wrap">
-          <div class="support-hero-grid">
-            <div class="support-hero-copy">
-              <h1>Get help with Acorn.</h1>
-              <p class="lede">
-                Need assistance? We're here to help. Contact support, find answers to common questions, or report an issue.
-              </p>
-            </div>
-            <div class="support-hero-visual">
-              <img 
-                src="/images/acorn-icon.png" 
-                alt="Acorn app icon" 
-                width="256" 
-                height="256"
-                class="support-icon"
-              />
-            </div>
-          </div>
-        </div>
+      <section class="wrap hero page-hero">
+        <p class="kicker">Support</p>
+        <h1>Get help with Acorn.</h1>
+        <p class="lede">
+          Need assistance? We're here to help. Contact support, find answers to common questions, or report an issue.
+        </p>
       </section>
 
-      <section class="wrap band-tight">
+      <hr class="rule" />
+
+      <section class="wrap band support-body">
+        <nav class="page-index" aria-label="On this page">
+          <p class="label">On this page</p>
+          <ol>
+            <li><a href="#contact">Contact support</a></li>
+            <li><a href="#faq">Frequently asked questions</a></li>
+            <li><a href="#issues">Report a bug</a></li>
+          </ol>
+        </nav>
         <div class="prose">
-          <div class="support-section-header">
-            <div class="support-icon-wrap">
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <rect x="3.5" y="5.5" width="17" height="13" rx="1.8" stroke="currentColor" stroke-width="1.6"/>
-                <path d="M3.5 8.5 12 14l8.5-5.5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <h2 id="contact">Contact Support</h2>
-          </div>
+          <h2 id="contact" class="support-section-title">Contact support</h2>
           <p>
             For help with Acorn, questions about how it works, or any issues you're experiencing, reach out to us at:
           </p>
-          <div class="actions">
-            <a class="btn btn-primary" href="mailto:hello@useacorn.app">
-              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <rect x="2.5" y="4.5" width="11" height="8" rx="1.2" stroke="currentColor" stroke-width="1.3"/>
-                <path d="M2.5 6.5 8 10l5.5-3.5" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
-              </svg>
-              Email hello@useacorn.app
-            </a>
-          </div>
+          <a class="contact-mail" href="mailto:hello@useacorn.app">
+            <span class="contact-mail-label">Email</span>
+            <span class="contact-mail-address">hello@useacorn.app</span>
+          </a>
           <p class="fine">
             When contacting support, please include your Acorn version number and operating system. This helps us assist you more quickly.
           </p>
 
-          <div class="support-info-card">
+          <div class="margin-note">
             <h3 id="in-app-support">Get support from within Acorn</h3>
             <p>
               You can also contact support directly from the app, which automatically includes your version and system information:
@@ -140,116 +123,65 @@
             </ul>
           </div>
 
-          <div class="support-section-header">
-            <div class="support-icon-wrap">
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.6"/>
-                <path d="M12 12v-3M12 16v.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-              </svg>
+          <h2 id="faq" class="support-section-title">Frequently asked questions</h2>
+          <div class="support-faq">
+            <div class="support-faq-item">
+              <h3 id="download">Where can I download Acorn?</h3>
+              <p>
+                You can download Acorn from the <a href="/">homepage</a>. The latest version (<span class="acorn-version">0.1.28</span>) is available for:
+              </p>
+              <ul>
+                <li><strong>Mac:</strong> Apple Silicon, macOS Sequoia 15 or later</li>
+                <li><strong>Windows:</strong> Windows 10/11 x64</li>
+              </ul>
+              <p>
+                All builds are signed and notarized. No account is required to use Acorn.
+              </p>
             </div>
-            <h2 id="faq">Frequently Asked Questions</h2>
-          </div>
 
-          <div class="support-faq-item">
-            <h3 id="download">
-              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                <path d="M10 4v8M6.5 9.5 10 13l3.5-3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-                <rect x="4.5" y="15.5" width="11" height="2" rx="0.8" stroke="currentColor" stroke-width="1.4"/>
-              </svg>
-              Where can I download Acorn?
-            </h3>
-            <p>
-              You can download Acorn from the <a href="/">homepage</a>. The latest version (<span class="acorn-version">0.1.28</span>) is available for:
-            </p>
-            <ul>
-              <li><strong>Mac:</strong> Apple Silicon, macOS Sequoia 15 or later</li>
-              <li><strong>Windows:</strong> Windows 10/11 x64</li>
-            </ul>
-            <p>
-              All builds are signed and notarized. No account is required to use Acorn.
-            </p>
-          </div>
-
-          <div class="support-faq-item">
-            <h3 id="updates">
-              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                <path d="M15 7.5 15 5.5 13M5 12.5 5 14.5 7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M15 5.5a6 6 0 0 1 0 8.5M5 14.5a6 6 0 0 1 0-8.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-              </svg>
-              How do updates work?
-            </h3>
-            <p>
-              Acorn checks for updates automatically. When a new version is available, you'll be notified within the app. Updates are downloaded and installed with your permission.
-            </p>
-          </div>
-
-          <div class="support-faq-item">
-            <h3 id="notes-storage">
-              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                <rect x="5.5" y="4.5" width="9" height="11" rx="1.2" stroke="currentColor" stroke-width="1.4"/>
-                <path d="M8 8h4M8 11h3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-              </svg>
-              Where are my notes stored?
-            </h3>
-            <p>
-              All your notes and transcripts are stored locally on your computer. Nothing is uploaded to Acorn servers in order to take notes. Your meeting data stays on your machine.
-            </p>
-          </div>
-
-          <div class="support-faq-item">
-            <h3 id="no-bot">
-              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                <circle cx="10" cy="10" r="6.5" stroke="currentColor" stroke-width="1.4"/>
-                <path d="M6.5 6.5 13.5 13.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-              </svg>
-              Why don't other participants see Acorn?
-            </h3>
-            <p>
-              Acorn captures audio directly from your computer's system audio, so no bot joins your Zoom, Google Meet, or Teams call. This means other participants never see a notetaker in the participant list.
-            </p>
-          </div>
-
-          <div class="support-faq-item">
-            <h3 id="ai-setup">
-              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                <path d="M10 5v3M10 12v3M5 10h3M12 10h3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-                <circle cx="10" cy="10" r="2" stroke="currentColor" stroke-width="1.4"/>
-              </svg>
-              Do I need an AI account?
-            </h3>
-            <p>
-              You don't need an AI account to capture and save notes. For AI features like summaries or Live Ask, you can connect a provider you already use with your own API keys. Acorn talks to the AI service with your keys, not ours.
-            </p>
-          </div>
-
-          <div class="support-faq-item">
-            <h3 id="permissions">
-              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                <path d="M10 5v2M6 7.5l1.5 1.5M14 7.5l-1.5 1.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-                <rect x="6.5" y="9.5" width="7" height="6" rx="1.2" stroke="currentColor" stroke-width="1.4"/>
-              </svg>
-              What permissions does Acorn need?
-            </h3>
-            <p>
-              Acorn needs:
-            </p>
-            <ul>
-              <li><strong>Microphone access</strong> to hear you during meetings</li>
-              <li><strong>System audio access</strong> to hear other participants</li>
-              <li><strong>Accessibility permission (Mac only)</strong> to read meeting details without joining the call</li>
-              <li><strong>WebView2 (Windows)</strong> for the app interface (Windows 11 includes this by default)</li>
-            </ul>
-          </div>
-
-          <div class="support-section-header">
-            <div class="support-icon-wrap">
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.6"/>
-                <path d="M12 7.5v5M12 15.5v.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-              </svg>
+            <div class="support-faq-item">
+              <h3 id="updates">How do updates work?</h3>
+              <p>
+                Acorn checks for updates automatically. When a new version is available, you'll be notified within the app. Updates are downloaded and installed with your permission.
+              </p>
             </div>
-            <h2 id="issues">Report a Bug</h2>
+
+            <div class="support-faq-item">
+              <h3 id="notes-storage">Where are my notes stored?</h3>
+              <p>
+                All your notes and transcripts are stored locally on your computer. Nothing is uploaded to Acorn servers in order to take notes. Your meeting data stays on your machine.
+              </p>
+            </div>
+
+            <div class="support-faq-item">
+              <h3 id="no-bot">Why don't other participants see Acorn?</h3>
+              <p>
+                Acorn captures audio directly from your computer's system audio, so no bot joins your Zoom, Google Meet, or Teams call. This means other participants never see a notetaker in the participant list.
+              </p>
+            </div>
+
+            <div class="support-faq-item">
+              <h3 id="ai-setup">Do I need an AI account?</h3>
+              <p>
+                You don't need an AI account to capture and save notes. For AI features like summaries or Live Ask, you can connect a provider you already use with your own API keys. Acorn talks to the AI service with your keys, not ours.
+              </p>
+            </div>
+
+            <div class="support-faq-item">
+              <h3 id="permissions">What permissions does Acorn need?</h3>
+              <p>
+                Acorn needs:
+              </p>
+              <ul>
+                <li><strong>Microphone access</strong> to hear you during meetings</li>
+                <li><strong>System audio access</strong> to hear other participants</li>
+                <li><strong>Accessibility permission (Mac only)</strong> to read meeting details without joining the call</li>
+                <li><strong>WebView2 (Windows)</strong> for the app interface (Windows 11 includes this by default)</li>
+              </ul>
+            </div>
           </div>
+
+          <h2 id="issues" class="support-section-title">Report a bug</h2>
           <p>
             Found a bug or technical issue? Please report it by emailing <a href="mailto:hello@useacorn.app">hello@useacorn.app</a> with:
           </p>

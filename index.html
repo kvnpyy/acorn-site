@@ -8,19 +8,20 @@
       name="description"
       content="Local meeting notes for Zoom, Google Meet, and Teams. No bot in the call. Notes stay on your Mac or Windows PC. Live Ask with keys you control."
     />
-    <meta name="theme-color" content="#f3eadc" />
+    <meta name="theme-color" content="#f6f0e5" />
     <meta name="color-scheme" content="light" />
     <meta name="application-name" content="Acorn" />
     <meta name="apple-mobile-web-app-title" content="Acorn" />
     <link rel="canonical" href="https://useacorn.app/" />
     <link rel="icon" href="/images/favicon.png" type="image/png" />
     <link rel="apple-touch-icon" href="/images/apple-touch.png" />
-    <link rel="preload" href="/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/source-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/images/acorn-icon.png" as="image" />
     <link rel="preload" href="/images/wordmark.png" as="image" />
     <link rel="preload" href="/images/poster.webp" as="image" />
-    <link rel="stylesheet" href="/styles.css?v=26" />
+    <link rel="stylesheet" href="/styles.css?v=27" />
     <meta property="og:site_name" content="Acorn" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:title" content="Acorn — Local meeting notes. Live Ask." />
@@ -234,7 +235,7 @@
       <section class="hero-scene">
         <div class="wrap hero-grid">
           <div class="hero-copy">
-            <p class="kicker"><span class="dot pulse" aria-hidden="true"></span> Beta</p>
+            <p class="kicker">Beta</p>
             <h1>Local meeting notes.<br /><em>Live Ask.</em></h1>
             <p class="lede">
               No bot in the call. Notes stay on your machine. AI via keys you
@@ -322,40 +323,22 @@
               listens from your computer, writes locally, and answers while the
               conversation is still going.
             </p>
-            <div class="grid-3">
-              <article class="card">
-                <div class="card-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none">
-                    <circle cx="12" cy="12" r="8.25" stroke="currentColor" stroke-width="1.6"/>
-                    <path d="M8.2 8.2 15.8 15.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-                  </svg>
-                </div>
+            <div class="props">
+              <article class="prop">
                 <h3>No bot in the call</h3>
                 <p>
                   Nobody else sees a notetaker join. Capture stays on your Mac, so
                   the meeting looks like a meeting.
                 </p>
               </article>
-              <article class="card">
-                <div class="card-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none">
-                    <rect x="4.5" y="6" width="15" height="12.5" rx="1.8" stroke="currentColor" stroke-width="1.6"/>
-                    <path d="M8 10.5h8M8 14h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-                  </svg>
-                </div>
+              <article class="prop">
                 <h3>Notes stay local</h3>
                 <p>
                   Transcripts and notes live on your device. There is no Acorn
                   account, and nothing is uploaded to us in order to take notes.
                 </p>
               </article>
-              <article class="card">
-                <div class="card-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none">
-                    <path d="M8 11V8.5a4 4 0 0 1 8 0V11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-                    <rect x="6" y="11" width="12" height="8.5" rx="1.8" stroke="currentColor" stroke-width="1.6"/>
-                  </svg>
-                </div>
+              <article class="prop">
                 <h3>Keys you control</h3>
                 <p>
                   When you want a summary or an answer, you connect a provider you
@@ -369,12 +352,15 @@
 
       <hr class="rule" />
 
-      <section class="wrap band" aria-labelledby="during">
-        <h2 id="during" class="reveal">In the meeting, not after it.</h2>
-        <p class="statement-sub reveal">
-          Decisions get made, then vanish into the next agenda item. Acorn is
-          already writing — and you can ask before the room moves on.
-        </p>
+      <section class="wrap band split" aria-labelledby="during">
+        <div class="split-head">
+          <p class="label">During the call</p>
+          <h2 id="during" class="reveal">In the meeting, not after it.</h2>
+          <p class="statement-sub reveal">
+            Decisions get made, then vanish into the next agenda item. Acorn is
+            already writing — and you can ask before the room moves on.
+          </p>
+        </div>
         <div class="timeline">
           <article class="moment">
             <p class="time">11:04</p>
@@ -409,11 +395,10 @@
         </div>
       </section>
 
-      <hr class="rule" />
-
-      <section class="wrap band" aria-labelledby="ask">
-        <div class="ask-stage">
+      <section class="band band-kraft" aria-labelledby="ask">
+        <div class="wrap ask-stage">
           <div class="split-copy">
+            <p class="label">Mid-meeting</p>
             <h2 id="ask" class="reveal">Live Ask, while the meeting is still live.</h2>
             <p class="reveal">
               Not a recap tomorrow. Not a bot reading the room back to a
@@ -474,26 +459,21 @@
               </span>
             </button>
           </div>
-          <img
-            class="cta-mascot"
-            src="/images/squirrel.png"
-            alt=""
-            width="420"
-            height="497"
-            aria-hidden="true"
-          />
         </div>
       </section>
 
-      <hr class="rule" />
-
       <section class="wrap band" aria-labelledby="start">
-        <h2 id="start" class="reveal">On this computer in a minute.</h2>
-        <p class="statement-sub reveal">
-          Mac is Apple Silicon, macOS Sequoia 15 or later, and notarized.
-          Windows is 10/11 x64 and signed. No account.
-        </p>
-        <div class="timeline">
+        <div class="start-head">
+          <div>
+            <p class="label">Install</p>
+            <h2 id="start" class="reveal">On this computer in a minute.</h2>
+          </div>
+          <p class="statement-sub reveal">
+            Mac is Apple Silicon, macOS Sequoia 15 or later, and notarized.
+            Windows is 10/11 x64 and signed. No account.
+          </p>
+        </div>
+        <div class="timeline steps">
           <article class="moment">
             <p class="time">01</p>
             <div>
@@ -534,7 +514,10 @@
       <hr class="rule" />
 
       <section class="wrap band" aria-labelledby="faq">
-        <h2 id="faq" class="reveal">Before you download.</h2>
+        <div class="faq-head">
+          <h2 id="faq" class="reveal">Before you download.</h2>
+          <p class="label">Questions &amp; answers</p>
+        </div>
         <div class="faq">
           <article class="reveal" id="faq-what">
             <h3>What is Acorn?</h3>
@@ -606,7 +589,16 @@
       </section>
 
       <section class="cta-band band" aria-labelledby="get">
-        <div class="wrap">
+        <div class="wrap cta-inner">
+          <img
+            class="cta-mascot"
+            src="/images/squirrel.png"
+            alt=""
+            width="420"
+            height="497"
+            loading="lazy"
+            decoding="async"
+          />
           <h2 id="get">Download Acorn.</h2>
           <p>Beta. Apple Silicon, macOS Sequoia 15 or later. Windows 10/11 x64. No account.</p>
           <div class="actions">

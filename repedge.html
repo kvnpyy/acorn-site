@@ -9,16 +9,16 @@
       content="Repedge is being retired. The team is now building Acorn, an AI meeting notes app for Mac and Windows, with local notes, transcripts, summaries, and no bot in the call."
     />
     <meta name="robots" content="noindex" />
-    <meta name="theme-color" content="#f3eadc" />
+    <meta name="theme-color" content="#f6f0e5" />
     <meta name="color-scheme" content="light" />
     <meta name="application-name" content="Acorn" />
     <meta name="apple-mobile-web-app-title" content="Acorn" />
     <link rel="canonical" href="https://useacorn.app/repedge" />
     <link rel="icon" href="/images/favicon.png" type="image/png" />
     <link rel="apple-touch-icon" href="/images/apple-touch.png" />
-    <link rel="preload" href="/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/source-sans.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/styles.css?v=26" />
+    <link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/styles.css?v=27" />
     <meta property="og:site_name" content="Acorn" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:title" content="Repedge has moved to Acorn — Acorn" />
@@ -81,10 +81,11 @@
     </header>
 
     <main id="main">
-      <section class="hero support-hero">
+      <section class="hero page-hero">
         <div class="wrap">
-          <div class="support-hero-grid">
-            <div class="support-hero-copy">
+          <div class="page-hero-split">
+            <div>
+              <p class="kicker">A note for Repedge visitors</p>
               <h1>Repedge has moved to Acorn.</h1>
               <p class="lede">
                 Thanks for stopping by. Repedge is being retired, and we're now
@@ -105,20 +106,21 @@
                 No account.
               </p>
             </div>
-            <div class="support-hero-visual">
-              <img
-                src="/images/acorn-icon.png"
-                alt="Acorn app icon"
-                width="256"
-                height="256"
-                class="support-icon"
-              />
-            </div>
+            <img
+              class="page-hero-art"
+              src="/images/squirrel.png"
+              alt=""
+              width="420"
+              height="497"
+              fetchpriority="low"
+            />
           </div>
         </div>
       </section>
 
-      <section class="wrap band-tight" aria-labelledby="what-is-acorn">
+      <hr class="rule" />
+
+      <section class="wrap band" aria-labelledby="what-is-acorn">
         <div class="prose">
           <h2 id="what-is-acorn">If you came for call insights.</h2>
           <p>
@@ -134,40 +136,22 @@
             are what you were after, it's built for exactly that.
           </p>
         </div>
-        <div class="grid-3">
-          <article class="card">
-            <div class="card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none">
-                <rect x="4.5" y="6" width="15" height="12.5" rx="1.8" stroke="currentColor" stroke-width="1.6"/>
-                <path d="M8 10.5h8M8 14h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-              </svg>
-            </div>
+        <div class="props props-wide">
+          <article class="prop">
             <h3>Notes and transcripts</h3>
             <p>
               Transcripts and notes live on your device. There is no Acorn
               account, and nothing is uploaded to us in order to take notes.
             </p>
           </article>
-          <article class="card">
-            <div class="card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none">
-                <path d="M8 11V8.5a4 4 0 0 1 8 0V11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-                <rect x="6" y="11" width="12" height="8.5" rx="1.8" stroke="currentColor" stroke-width="1.6"/>
-              </svg>
-            </div>
+          <article class="prop">
             <h3>Summaries, your keys</h3>
             <p>
               For a summary, connect a provider you already use. Acorn talks to
               it with your keys, not ours.
             </p>
           </article>
-          <article class="card">
-            <div class="card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none">
-                <circle cx="12" cy="12" r="8.25" stroke="currentColor" stroke-width="1.6"/>
-                <path d="M8.2 8.2 15.8 15.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-              </svg>
-            </div>
+          <article class="prop">
             <h3>Live Ask</h3>
             <p>
               Who owns it? What did we just commit to? Live Ask answers from
@@ -176,7 +160,7 @@
           </article>
         </div>
         <div class="prose">
-          <div class="support-info-card" role="note" aria-label="For existing Repedge customers">
+          <div class="margin-note" role="note" aria-label="For existing Repedge customers">
             <p>
               <strong>Already a Repedge customer?</strong> Write to us at
               <a href="mailto:hello@useacorn.app">hello@useacorn.app</a>.
