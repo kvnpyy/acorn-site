@@ -12,6 +12,8 @@ run_worker_first = [
   "/r.html",
   "/support",
   "/support.html",
+  "/repedge",
+  "/repedge.html",
   "/downloads/acorn-mac.dmg",
   "/downloads/acorn-windows.exe",
   "/src/*",
