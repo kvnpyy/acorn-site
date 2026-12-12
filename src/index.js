@@ -293,6 +293,8 @@ export default {
       url.pathname === "/r.html" ||
       url.pathname === "/support" ||
       url.pathname === "/support.html" ||
+      url.pathname === "/repedge" ||
+      url.pathname === "/repedge.html" ||
       url.pathname === "/llms.txt"
     ) {
       return serveVersionedAsset(request, env, await getRelease());
