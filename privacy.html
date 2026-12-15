@@ -49,7 +49,7 @@
         "@type": "WebPage",
         "name": "Privacy — Acorn",
         "url": "https://useacorn.app/privacy",
-        "dateModified": "2026-09-15",
+        "dateModified": "2026-12-15",
         "isPartOf": { "@id": "https://useacorn.app/#website" },
         "about": { "@id": "https://useacorn.app/#app" }
       }
@@ -96,8 +96,10 @@
         <p class="lede">
           Acorn does not require an account. Meeting audio and Google Calendar
           data stay on your device unless you choose to send them. This policy
-          explains what we collect, what Google user data the app accesses, how
-          that data is used, and how you can delete it.
+          explains what we collect (including optional usage statistics and
+          crash reports from the desktop app), what Google user data the app
+          accesses, how that data is used, and how you can delete it or opt
+          out.
         </p>
       </section>
 
@@ -108,6 +110,9 @@
         <ul class="toc">
           <li><a href="#who">Who we are</a></li>
           <li><a href="#app">The app</a></li>
+          <li>
+            <a href="#telemetry">Usage statistics and crash reports</a>
+          </li>
           <li><a href="#google">Google Calendar and Google user data</a></li>
           <li><a href="#website">This website</a></li>
           <li><a href="#sharing">Sharing and third parties</a></li>
@@ -159,6 +164,62 @@
           Connecting Google Calendar is optional. Acorn works without it. When
           you do connect, the practices in
           <a href="#google">Google Calendar and Google user data</a> apply.
+        </p>
+
+        <h2 id="telemetry">Usage statistics and crash reports</h2>
+        <p>
+          The Acorn desktop app can send optional diagnostic data so we can
+          understand usage, fix bugs, and see that updates reach users. In the
+          app, open <strong>Settings → Privacy</strong>. There are separate
+          switches for usage statistics and crash reports. Turning a switch off
+          stops new data of that type from being sent.
+        </p>
+
+        <h3 id="usage-stats">Anonymous usage statistics</h3>
+        <p>
+          If usage statistics are enabled, the app sends anonymous events to
+          Acorn’s own server—a Cloudflare Worker and D1 database operated by
+          Acorn, not a third-party analytics vendor. We may store:
+        </p>
+        <ul>
+          <li>
+            A random install ID (not tied to your name, email, or hardware)
+          </li>
+          <li>App version</li>
+          <li>Platform and OS version</li>
+          <li>Last-seen date</li>
+        </ul>
+        <p>Events we may record include:</p>
+        <ul>
+          <li>App opened (first time and later)</li>
+          <li>Onboarding completed</li>
+          <li>First recording started</li>
+          <li>
+            Recording completed (a rough duration bucket only—not the recording
+            itself)
+          </li>
+          <li>Summary generated</li>
+          <li>Chat message sent</li>
+          <li>Note shared</li>
+          <li>Note exported</li>
+          <li>Calendar connected</li>
+          <li>
+            Update checked, downloaded, installed, or failed (error category
+            only)
+          </li>
+        </ul>
+        <p>
+          Audio, transcripts, notes, meeting titles, participant names, emails,
+          and file contents are never included in usage statistics. IP
+          addresses are not stored in the analytics database.
+        </p>
+
+        <h3 id="crash-reports">Crash and error reports</h3>
+        <p>
+          If crash reports are enabled, the app sends crash and error reports
+          to <a href="https://sentry.io" rel="noopener noreferrer">Sentry</a>.
+          Reports include stack traces, app version, and OS information. Acorn
+          does not use Sentry session replay or screen recording.
         </p>
 
         <h2 id="google">Google Calendar and Google user data</h2>
@@ -448,7 +509,10 @@
         <h3 id="cookies">Cookies, tracking, and sale of data</h3>
         <p>
           This website does not set advertising cookies and does not use
-          analytics, advertising, or social pixels. We do not sell or share
+          analytics, advertising, or social pixels on the site itself.
+          Optional usage statistics and crash reports from the
+          <a href="#telemetry">desktop app</a> are separate and controlled in
+          the app. We do not sell or share
           personal information as those terms are used in the California
           Consumer Privacy Act (CCPA) as amended by the CPRA, and we do not
           engage in cross-context behavioral advertising. Because we do not
@@ -460,6 +524,15 @@
         <h2 id="sharing">Sharing and third parties</h2>
         <p>Besides the Google practices above, we use:</p>
         <ul>
+          <li>
+            Acorn’s own analytics server (Cloudflare Worker and D1), if you
+            leave usage statistics enabled in the app, as described in
+            <a href="#usage-stats">anonymous usage statistics</a>.
+          </li>
+          <li>
+            Sentry, if you leave crash reports enabled in the app, as described
+            in <a href="#crash-reports">crash and error reports</a>.
+          </li>
           <li>
             Website hosting and content delivery for useacorn.app, which may
             process request logs as described.
@@ -504,6 +577,17 @@
             source, or remove the app.
           </li>
           <li>
+            <strong>Anonymous usage statistics:</strong> on Acorn’s server for
+            as long as needed to understand usage and product health. Disabling
+            usage statistics in the app stops new events; email us if you want
+            an install ID removed.
+          </li>
+          <li>
+            <strong>Crash and error reports:</strong> retained in Sentry
+            according to our Sentry project settings. Disabling crash reports
+            in the app stops new reports.
+          </li>
+          <li>
             <strong>Website logs:</strong> typically up to 90 days, unless we
             need a record longer to investigate security or abuse.
           </li>
@@ -524,7 +608,8 @@
         <ul>
           <li>
             <strong>Consent</strong> — connecting Google Calendar, granting
-            macOS permissions, and sending content to an AI provider.
+            macOS permissions, sending content to an AI provider, and enabling
+            usage statistics or crash reports in the app.
           </li>
           <li>
             <strong>Contract</strong> — providing the app and site you asked
@@ -533,7 +618,9 @@
           <li>
             <strong>Legitimate interests</strong> — operating a secure
             website, answering email, and checking for app updates, in ways
-            that do not override your rights.
+            that do not override your rights; processing anonymous usage data
+            and crash reports when you have left those features enabled, to
+            maintain and improve the app.
           </li>
           <li>
             <strong>Legal obligation</strong> — when the law requires us to
@@ -566,8 +653,10 @@
           Because Acorn does not create an account and does not host your
           notes or Google Calendar data, most of those rights are exercised on
           your Mac: open, edit, or delete notes; disconnect Calendar; uninstall
-          the app. For information we do hold (such as email you sent us),
-          write to
+          the app; turn off usage statistics or crash reports in
+          <strong>Settings → Privacy</strong>. For information we do hold (such
+          as email you sent us, or an anonymous install ID in usage
+          statistics), write to
           <a href="mailto:hello@useacorn.app">hello@useacorn.app</a>.
           We will not discriminate against you for exercising your rights. We
           may need to verify the request. You may use an authorized agent
@@ -612,7 +701,7 @@
           Questions:
           <a href="mailto:hello@useacorn.app">hello@useacorn.app</a>.
         </p>
-        <p class="updated">Last updated September 15, 2026.</p>
+        <p class="updated">Last updated December 15, 2026.</p>
       </section>
     </main>
 
