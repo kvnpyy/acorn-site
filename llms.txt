@@ -9,17 +9,21 @@ Made by [RepEdge](https://repedge.ai). Built on Anarlog (MIT). Currently in beta
 ## Product
 
 - [Acorn](https://useacorn.app/): Homepage, download, and product overview
-- [FAQ](https://useacorn.app/#faq): Requirements, meeting apps, and privacy
+- [FAQ](https://useacorn.app/#faq): Requirements, meeting apps, pricing, and privacy
+- [Changelog](https://useacorn.app/changelog): Release history and highlights
+- [Support](https://useacorn.app/support.html): Contact and troubleshooting
 - [Privacy](https://useacorn.app/privacy.html): How notes, audio, and Google Calendar data are handled
 - [Terms](https://useacorn.app/terms.html): License and beta terms
 
 ## Downloads
 
-- [Mac](https://useacorn.app/downloads/acorn-mac.dmg?v=0.1.19): Apple Silicon, macOS 15 Sequoia or later. Notarized.
-- [Windows](https://useacorn.app/downloads/acorn-windows.exe?v=0.1.19): Windows 10/11 x64. Signed.
+- [Mac](https://useacorn.app/downloads/acorn-mac.dmg): Apple Silicon, macOS 15 Sequoia or later. Notarized.
+- [Windows](https://useacorn.app/downloads/acorn-windows.exe): Windows 10/11 x64. Signed.
 
 ## Optional
 
 - [LinkedIn](https://www.linkedin.com/company/useacorn/): Company page
 - [RepEdge](https://repedge.ai): Maker of Acorn
+- [Changelog feed](https://useacorn.app/changelog.atom): Atom feed of releases
 - [Support](mailto:hello@useacorn.app): hello@useacorn.app
+- [Extended site guide](https://useacorn.app/llms-full.txt): Longer reference for crawlers
