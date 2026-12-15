@@ -289,8 +289,8 @@ export default {
       });
     }
     let assetRequest = request;
-    if (url.pathname === "/changelog") {
-      const dest = new URL("/changelog/", url.origin);
+    if (url.pathname === "/changelog/") {
+      const dest = new URL("/changelog", url.origin);
       dest.search = url.search;
       return Response.redirect(dest, 301);
     }
@@ -301,9 +301,13 @@ export default {
       url.pathname === "/r.html" ||
       url.pathname === "/support" ||
       url.pathname === "/support.html" ||
+      url.pathname === "/privacy" ||
+      url.pathname === "/privacy.html" ||
+      url.pathname === "/terms" ||
+      url.pathname === "/terms.html" ||
       url.pathname === "/repedge" ||
       url.pathname === "/repedge.html" ||
-      url.pathname === "/changelog/" ||
+      url.pathname === "/changelog" ||
       url.pathname === "/llms.txt" ||
       url.pathname === "/llms-full.txt"
     ) {

@@ -28,9 +28,9 @@ Publisher: Acorn / RepEdge (https://repedge.ai). Open-source foundation: Anarlog
 | https://useacorn.app/ | Product homepage, downloads, FAQ |
 | https://useacorn.app/changelog | Version history with anchors per release |
 | https://useacorn.app/changelog.atom | Atom feed of releases |
-| https://useacorn.app/support.html | Support contact and FAQs |
-| https://useacorn.app/privacy.html | Privacy policy, Google user data |
-| https://useacorn.app/terms.html | Terms of use |
+| https://useacorn.app/support | Support contact and FAQs |
+| https://useacorn.app/privacy | Privacy policy, Google user data |
+| https://useacorn.app/terms | Terms of use |
 | https://useacorn.app/downloads/acorn-mac.dmg | Mac download (redirects to latest GitHub release) |
 | https://useacorn.app/downloads/acorn-windows.exe | Windows download (redirects to latest GitHub release) |
 
@@ -54,7 +54,7 @@ Paths under /r/ are invite links and are not indexed (see robots.txt).
 
 **Do I need an AI account?** Not to capture notes. For summaries or Live Ask, connect a provider with your keys.
 
-**How to get help?** hello@useacorn.app or https://useacorn.app/support.html
+**How to get help?** hello@useacorn.app or https://useacorn.app/support
 
 ## Release information
 
