@@ -99,9 +99,9 @@ function headerNav(current) {
   const changelogCurrent =
     current === "changelog" ? ' aria-current="page"' : "";
   return `        <nav class="header-nav">
-          <a class="nav-link" href="/support.html"${supportCurrent}>Support</a>
+          <a class="nav-link" href="/support"${supportCurrent}>Support</a>
           <a class="nav-link" href="/changelog"${changelogCurrent}>Changelog</a>
-          <a class="nav-link" href="/privacy.html">Privacy</a>
+          <a class="nav-link" href="/privacy">Privacy</a>
           <a
             class="nav-social"
             href="https://www.linkedin.com/company/useacorn/"
@@ -130,10 +130,10 @@ function siteFooter() {
           <p>Beta. From RepEdge. Built on Anarlog (MIT).</p>
         </div>
         <nav class="footer-nav" aria-label="Footer">
-          <a href="/support.html">Support</a>
+          <a href="/support">Support</a>
           <a href="/changelog">Changelog</a>
-          <a href="/privacy.html">Privacy</a>
-          <a href="/terms.html">Terms</a>
+          <a href="/privacy">Privacy</a>
+          <a href="/terms">Terms</a>
           <a
             href="https://www.linkedin.com/company/useacorn/"
             target="_blank"
@@ -335,14 +335,12 @@ async function main() {
   await fs.mkdir(path.join(root, "data"), { recursive: true });
   await fs.writeFile(dataPath, `${JSON.stringify(data, null, 2)}\n`);
 
-  const changelogDir = path.join(root, "changelog");
-  await fs.mkdir(changelogDir, { recursive: true });
-  await fs.writeFile(path.join(changelogDir, "index.html"), buildChangelogHtml(data));
+  await fs.writeFile(path.join(root, "changelog.html"), buildChangelogHtml(data));
   await fs.writeFile(
     path.join(root, "changelog.atom"),
     buildChangelogAtom(data)
   );
-  console.log("Wrote changelog/index.html and changelog.atom");
+  console.log("Wrote changelog.html and changelog.atom");
 }
 
 main();

@@ -11,9 +11,9 @@ Made by [RepEdge](https://repedge.ai). Built on Anarlog (MIT). Currently in beta
 - [Acorn](https://useacorn.app/): Homepage, download, and product overview
 - [FAQ](https://useacorn.app/#faq): Requirements, meeting apps, pricing, and privacy
 - [Changelog](https://useacorn.app/changelog): Release history and highlights
-- [Support](https://useacorn.app/support.html): Contact and troubleshooting
-- [Privacy](https://useacorn.app/privacy.html): How notes, audio, and Google Calendar data are handled
-- [Terms](https://useacorn.app/terms.html): License and beta terms
+- [Support](https://useacorn.app/support): Contact and troubleshooting
+- [Privacy](https://useacorn.app/privacy): How notes, audio, and Google Calendar data are handled
+- [Terms](https://useacorn.app/terms): License and beta terms
 
 ## Downloads
 
