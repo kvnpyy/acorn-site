@@ -17,7 +17,7 @@
     <link rel="apple-touch-icon" href="/images/apple-touch.png" />
     <link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/styles.css?v=27" />
+    <link rel="stylesheet" href="/styles.css?v=28" />
     <meta property="og:site_name" content="Acorn" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:title" content="Support — Acorn" />
@@ -45,6 +45,38 @@
       name="twitter:image:alt"
       content="Acorn — local meeting notes for Mac and Windows"
     />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Where can I download Acorn?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Download the latest build from the Acorn homepage. Mac requires Apple Silicon and macOS Sequoia 15 or later. Windows requires Windows 10/11 x64. Builds are signed; no account is required."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do updates work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Acorn checks for updates automatically. When a new version is available, you are notified in the app. Updates install with your permission."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where are my notes stored?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Notes and transcripts are stored locally on your computer. Nothing is uploaded to Acorn servers in order to take notes."
+            }
+          }
+        ]
+      }
+    </script>
   </head>
   <body class="legal-page">
     <a class="skip" href="#main">Skip to content</a>
@@ -56,6 +88,7 @@
         </a>
         <nav class="header-nav">
           <a class="nav-link" href="/support.html" aria-current="page">Support</a>
+          <a class="nav-link" href="/changelog">Changelog</a>
           <a class="nav-link" href="/privacy.html">Privacy</a>
           <a
             class="nav-social"
@@ -142,7 +175,7 @@
             <div class="support-faq-item">
               <h3 id="updates">How do updates work?</h3>
               <p>
-                Acorn checks for updates automatically. When a new version is available, you'll be notified within the app. Updates are downloaded and installed with your permission.
+                Acorn checks for updates automatically. When a new version is available, you'll be notified within the app. Updates are downloaded and installed with your permission. See the <a href="/changelog">changelog</a> for release highlights.
               </p>
             </div>
 
@@ -227,6 +260,7 @@
         </div>
         <nav class="footer-nav" aria-label="Footer">
           <a href="/support.html">Support</a>
+          <a href="/changelog">Changelog</a>
           <a href="/privacy.html">Privacy</a>
           <a href="/terms.html">Terms</a>
           <a

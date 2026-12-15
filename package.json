@@ -1,0 +1,10 @@
+{
+  "name": "acorn-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sync-changelog": "node scripts/sync-changelog.mjs",
+    "check": "node scripts/check-site.mjs",
+    "test": "npm run check"
+  }
+}

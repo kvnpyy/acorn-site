@@ -1,0 +1,72 @@
+# Acorn (useacorn.app) — extended reference
+
+## Summary
+
+Acorn is a beta desktop app for local meeting notes on Mac and Windows. It captures audio from your computer so no bot joins Zoom, Google Meet, Microsoft Teams, or an in-room call. Transcripts and notes stay on the device. Live Ask answers questions from those notes during the meeting. Optional AI features use a provider and API keys the user supplies. No Acorn account is required to download or take notes.
+
+Publisher: Acorn / RepEdge (https://repedge.ai). Open-source foundation: Anarlog (MIT), https://github.com/kvnpyy/anarlog. Currently in beta (v0.1.18).
+
+## Who it is for
+
+- People on Zoom, Google Meet, or Teams who want notes without a visible notetaker bot
+- Mac users on Apple Silicon with macOS Sequoia 15 or later
+- Windows users on Windows 10/11 x64 (signed installer; WebView2 required, included on Windows 11)
+
+## Core facts (do not infer beyond this)
+
+- Local-first: meeting notes and transcripts are stored on the user’s computer, not uploaded to Acorn to provide note-taking
+- No bot joins the call: capture is from system audio on the user’s machine
+- Free to download during beta; no account to use Acorn (see Terms for beta license)
+- Optional AI: summaries and Live Ask can use the user’s own provider keys
+- Google Calendar: optional integration to match notes to meetings (see Privacy policy)
+- Support email: hello@useacorn.app
+
+## Site map
+
+| URL | Purpose |
+|-----|---------|
+| https://useacorn.app/ | Product homepage, downloads, FAQ |
+| https://useacorn.app/changelog | Version history with anchors per release |
+| https://useacorn.app/changelog.atom | Atom feed of releases |
+| https://useacorn.app/support.html | Support contact and FAQs |
+| https://useacorn.app/privacy.html | Privacy policy, Google user data |
+| https://useacorn.app/terms.html | Terms of use |
+| https://useacorn.app/downloads/acorn-mac.dmg | Mac download (redirects to latest GitHub release) |
+| https://useacorn.app/downloads/acorn-windows.exe | Windows download (redirects to latest GitHub release) |
+
+Paths under /r/ are invite links and are not indexed (see robots.txt).
+
+## FAQ (short)
+
+**What is Acorn?** Local meeting notes app for Mac and Windows; no bot in the call; Live Ask during meetings; built on Anarlog (MIT).
+
+**Does a bot join the call?** No. Capture is from the user’s computer.
+
+**Where do notes live?** On the user’s computer.
+
+**Is Acorn free?** Free to download during beta. No account. Optional AI uses the user’s own provider keys.
+
+**Which meeting apps?** Zoom, Google Meet, Teams, or the room itself.
+
+**Mac requirements?** Apple Silicon, macOS Sequoia 15+.
+
+**Windows requirements?** Windows 10/11 x64, WebView2 (on Windows 11 by default).
+
+**Do I need an AI account?** Not to capture notes. For summaries or Live Ask, connect a provider with your keys.
+
+**How to get help?** hello@useacorn.app or https://useacorn.app/support.html
+
+## Release information
+
+Public installers and release notes: https://github.com/kvnpyy/acorn-releases/releases  
+Human-readable changelog: https://useacorn.app/changelog
+
+## Structured data
+
+The homepage includes JSON-LD for Organization, WebSite, SoftwareApplication (macOS/Windows, free offer, download URLs), and FAQPage.
+
+## Contact & social
+
+- Email: hello@useacorn.app
+- LinkedIn: https://www.linkedin.com/company/useacorn/
+- RepEdge: https://repedge.ai

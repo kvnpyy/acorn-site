@@ -21,7 +21,8 @@
     <link rel="preload" href="/images/acorn-icon.png" as="image" />
     <link rel="preload" href="/images/wordmark.png" as="image" />
     <link rel="preload" href="/images/poster.webp" as="image" />
-    <link rel="stylesheet" href="/styles.css?v=27" />
+    <link rel="stylesheet" href="/styles.css?v=28" />
+    <link rel="alternate" type="application/atom+xml" title="Acorn changelog" href="/changelog.atom" />
     <meta property="og:site_name" content="Acorn" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:title" content="Acorn — Local meeting notes. Live Ask." />
@@ -186,10 +187,18 @@
               },
               {
                 "@type": "Question",
+                "name": "Is Acorn free?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Acorn is free to download during beta. There is no account. Optional AI for summaries or Live Ask uses providers and keys you control."
+                }
+              },
+              {
+                "@type": "Question",
                 "name": "How do I get help?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Write to hello@useacorn.app."
+                  "text": "Write to hello@useacorn.app or visit https://useacorn.app/support.html."
                 }
               }
             ]
@@ -208,6 +217,7 @@
         </a>
         <nav class="header-nav">
           <a class="nav-link" href="/support.html">Support</a>
+          <a class="nav-link" href="/changelog">Changelog</a>
           <a class="nav-link" href="/privacy.html">Privacy</a>
           <a
             class="nav-social"
@@ -578,11 +588,20 @@
               <a href="/privacy.html#google">how we handle Google user data</a>.
             </p>
           </article>
+          <article class="reveal" id="faq-free">
+            <h3>Is Acorn free?</h3>
+            <p>
+              Yes. Acorn is free to download during beta. There is no account.
+              Optional AI for summaries or Live Ask uses providers and keys you
+              control.
+            </p>
+          </article>
           <article class="reveal" id="faq-help">
             <h3>How do I get help?</h3>
             <p>
               Write to
-              <a href="mailto:hello@useacorn.app">hello@useacorn.app</a>.
+              <a href="mailto:hello@useacorn.app">hello@useacorn.app</a> or see
+              <a href="/support.html">Support</a>.
             </p>
           </article>
         </div>
@@ -627,6 +646,7 @@
         </div>
         <nav class="footer-nav" aria-label="Footer">
           <a href="/support.html">Support</a>
+          <a href="/changelog">Changelog</a>
           <a href="/privacy.html">Privacy</a>
           <a href="/terms.html">Terms</a>
           <a

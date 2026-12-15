@@ -6,11 +6,11 @@ let cachedRelease = null;
 let cachedAt = 0;
 
 const FALLBACK = {
-  version: "0.1.28",
+  version: "0.1.29",
   macUrl:
-    "https://github.com/kvnpyy/acorn-releases/releases/download/v0.1.28/Acorn_0.1.28_aarch64.dmg",
+    "https://github.com/kvnpyy/acorn-releases/releases/download/v0.1.29/Acorn_0.1.29_aarch64.dmg",
   winUrl:
-    "https://github.com/kvnpyy/acorn-releases/releases/download/v0.1.28/Acorn_0.1.28_x64-setup.exe",
+    "https://github.com/kvnpyy/acorn-releases/releases/download/v0.1.29/Acorn_0.1.29_x64-setup.exe",
 };
 
 function assetFor(release, platform) {
@@ -91,7 +91,8 @@ async function serveVersionedAsset(request, env, release) {
   const isText =
     type.includes("text/html") ||
     type.includes("text/plain") ||
-    path === "/llms.txt";
+    path === "/llms.txt" ||
+    path === "/llms-full.txt";
   if (!isText) return asset;
 
   const body = await asset.text();
@@ -287,6 +288,13 @@ export default {
         headers: notFound.headers,
       });
     }
+    let assetRequest = request;
+    if (url.pathname === "/changelog") {
+      const dest = new URL("/changelog/", url.origin);
+      dest.search = url.search;
+      return Response.redirect(dest, 301);
+    }
+
     if (
       url.pathname === "/" ||
       url.pathname === "/index.html" ||
@@ -295,9 +303,11 @@ export default {
       url.pathname === "/support.html" ||
       url.pathname === "/repedge" ||
       url.pathname === "/repedge.html" ||
-      url.pathname === "/llms.txt"
+      url.pathname === "/changelog/" ||
+      url.pathname === "/llms.txt" ||
+      url.pathname === "/llms-full.txt"
     ) {
-      return serveVersionedAsset(request, env, await getRelease());
+      return serveVersionedAsset(assetRequest, env, await getRelease());
     }
 
     return env.ASSETS.fetch(request);
