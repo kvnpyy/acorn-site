@@ -17,7 +17,8 @@
     <link rel="apple-touch-icon" href="/images/apple-touch.png" />
     <link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/styles.css?v=28" />
+    <link rel="stylesheet" href="/styles.css?v=29" />
+    <script src="/mobile-head.js"></script>
     <meta property="og:site_name" content="Acorn" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:title" content="Support — Acorn" />
@@ -101,13 +102,20 @@
               <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43A2.06 2.06 0 1 1 5.33 3.3a2.06 2.06 0 0 1 .01 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.73V1.73C24 .77 23.21 0 22.23 0z"/>
             </svg>
           </a>
-          <a class="btn btn-primary btn-sm header-cta" href="/downloads/acorn-mac.dmg?v=0.1.19">
+          <a class="btn btn-primary btn-sm header-cta acorn-dl-cta" href="/downloads/acorn-mac.dmg?v=0.1.19">
             <span class="cta-full">Download for Mac</span>
             <span class="cta-short">Download</span>
             <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
               <path d="M8 3v8M4.5 8.5 8 12l3.5-3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </a>
+          <button type="button" class="btn btn-primary btn-sm header-cta acorn-share-cta" data-acorn-share>
+            <span class="cta-full">Send this to my computer</span>
+            <span class="cta-short">Send link</span>
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M11 9.5v3.5H5V9.5M8 2v8m0 0-2.5-2.5M8 10l2.5-2.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
         </nav>
       </div>
     </header>
@@ -234,7 +242,7 @@
         <div class="wrap">
           <h2 id="get">Download Acorn.</h2>
           <p>Beta. Apple Silicon, macOS Sequoia 15 or later. Windows 10/11 x64. No account.</p>
-          <div class="actions">
+          <div class="actions acorn-dl-actions">
             <a class="btn btn-primary" href="/downloads/acorn-mac.dmg?v=0.1.19">
               Download for Mac
               <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -247,6 +255,17 @@
                 <path d="M8 3v8M4.5 8.5 8 12l3.5-3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </a>
+          </div>
+          <div class="actions acorn-share-actions">
+            <button type="button" class="btn btn-primary" data-acorn-share>
+              Send this to my computer
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M11 9.5v3.5H5V9.5M8 2v8m0 0-2.5-2.5M8 10l2.5-2.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <p class="share-hint">
+              Acorn runs on Mac and Windows. Send yourself the link to install it there.
+            </p>
           </div>
           <p class="fine">v<span class="acorn-version">0.1.28</span> · Signed. Notes stay on this computer.</p>
         </div>
@@ -272,6 +291,6 @@
         </nav>
       </div>
     </footer>
-    <script src="/script.js?v=21"></script>
+    <script src="/script.js?v=23"></script>
   </body>
 </html>

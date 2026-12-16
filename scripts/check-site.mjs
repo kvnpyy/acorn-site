@@ -117,6 +117,38 @@ async function main() {
     checkJsonLd(html, entry.file, errors);
   }
 
+  const indexHtml = await fs.readFile(path.join(root, "index.html"), "utf8");
+  const bannedCopy = [
+    { pattern: />On this Mac</i, label: "On this Mac (eyebrow)" },
+    { pattern: /Capture stays on your Mac/i, label: "Capture stays on your Mac" },
+    { pattern: /notes already on your Mac/i, label: "notes already on your Mac" },
+    { pattern: /Calendar data stays on your Mac/i, label: "Calendar data stays on your Mac" },
+  ];
+  for (const { pattern, label } of bannedCopy) {
+    if (pattern.test(indexHtml)) {
+      errors.push(`index.html: regressed platform copy (${label})`);
+    }
+  }
+
+  if (!indexHtml.includes('class="eyebrow">On this computer</')) {
+    errors.push('index.html: Live Ask panel should say "On this computer"');
+  }
+  if (!indexHtml.includes("mobile-head.js")) {
+    errors.push("index.html: missing mobile-head.js for mobile CTA detection");
+  }
+  if (
+    !indexHtml.includes("data-acorn-share") ||
+    !indexHtml.includes("acorn-share-actions")
+  ) {
+    errors.push("index.html: missing mobile share CTA markup");
+  }
+
+  try {
+    await fs.access(path.join(root, "mobile-head.js"));
+  } catch {
+    errors.push("mobile-head.js: missing");
+  }
+
   for (const loc of sitemapLocs) {
     if (!expectedUrls.has(loc)) {
       errors.push(`sitemap.xml: unexpected loc ${loc} (not in PUBLIC_HTML list)`);
