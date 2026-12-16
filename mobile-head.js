@@ -8,6 +8,15 @@
   var ipadMac = /Macintosh/i.test(ua) && touch && navigator.maxTouchPoints > 1;
   var mobileUa =
     /Android|webOS|iPhone|iPod|BlackBerry|IEMobile|Opera Mini|Mobile/i.test(ua);
+
+  if (typeof matchMedia === "function") {
+    var finePointer = matchMedia("(pointer: fine)").matches;
+    var hover = matchMedia("(hover: hover)").matches;
+    if (finePointer && hover && !inApp && !mobileUa && !ipadMac) {
+      return;
+    }
+  }
+
   var coarse =
     typeof matchMedia === "function" &&
     matchMedia("(pointer: coarse)").matches;

@@ -286,24 +286,6 @@ a:hover {
   display: none;
 }
 
-.acorn-share-cta,
-.acorn-share-actions {
-  display: none;
-}
-
-.is-mobile-visitor .acorn-dl-cta,
-.is-mobile-visitor .acorn-dl-actions {
-  display: none !important;
-}
-
-.is-mobile-visitor .acorn-share-cta {
-  display: inline-flex;
-}
-
-.is-mobile-visitor .acorn-share-actions {
-  display: flex;
-}
-
 .share-hint {
   flex: 1 1 100%;
   margin: 0;
@@ -2051,4 +2033,23 @@ h2 {
 
 .invite-notice {
   margin-bottom: 2rem;
+}
+
+html:not(.is-mobile-visitor) .acorn-share-cta,
+html:not(.is-mobile-visitor) .acorn-share-actions,
+html:not(.is-mobile-visitor) .share-hint {
+  display: none !important;
+}
+
+.is-mobile-visitor .acorn-dl-cta,
+.is-mobile-visitor .acorn-dl-actions {
+  display: none !important;
+}
+
+.is-mobile-visitor .acorn-share-cta {
+  display: inline-flex !important;
+}
+
+.is-mobile-visitor .actions.acorn-share-actions {
+  display: flex !important;
 }

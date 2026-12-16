@@ -1,5 +1,7 @@
+import { createServer } from "node:http";
 import fs from "node:fs/promises";
 import path from "node:path";
+import { extname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -62,6 +64,143 @@ function checkJsonLd(html, file, errors) {
     } catch {
       errors.push(`${file}: invalid JSON-LD block`);
     }
+  }
+}
+
+const LOCAL_MIME = {
+  ".html": "text/html; charset=utf-8",
+  ".js": "text/javascript; charset=utf-8",
+  ".css": "text/css; charset=utf-8",
+  ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".webp": "image/webp",
+  ".woff2": "font/woff2",
+  ".xml": "application/xml",
+  ".txt": "text/plain; charset=utf-8",
+  ".mp4": "video/mp4",
+};
+
+function startStaticServer() {
+  return new Promise((resolve) => {
+    const server = createServer(async (req, res) => {
+      const url = new URL(req.url || "/", "http://127.0.0.1");
+      let filePath = decodeURIComponent(url.pathname);
+      if (filePath.endsWith("/")) filePath += "index.html";
+      const file = path.join(root, filePath.replace(/^\//, ""));
+      try {
+        const data = await fs.readFile(file);
+        res.writeHead(200, {
+          "Content-Type":
+            LOCAL_MIME[extname(file)] || "application/octet-stream",
+        });
+        res.end(data);
+      } catch {
+        res.writeHead(404);
+        res.end("Not found");
+      }
+    });
+    server.listen(0, "127.0.0.1", () => {
+      resolve({
+        server,
+        base: `http://127.0.0.1:${server.address().port}`,
+      });
+    });
+  });
+}
+
+const DESKTOP_UA =
+  "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
+const IPHONE_UA =
+  "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1";
+
+async function assertCtaVisibility(errors) {
+  let chromium;
+  try {
+    ({ chromium } = await import("playwright"));
+  } catch {
+    errors.push(
+      "headless CTA check: install devDependency playwright (npm install)"
+    );
+    return;
+  }
+
+  const { server, base } = await startStaticServer();
+  const browser = await chromium.launch();
+  try {
+    async function heroCtaState(contextLabel, context) {
+      const page = await context.newPage();
+      await page.goto(`${base}/`, { waitUntil: "domcontentloaded" });
+      await page.waitForTimeout(200);
+      const mobileClass = await page.evaluate(() =>
+        document.documentElement.classList.contains("is-mobile-visitor")
+      );
+      const shareVisible = await page
+        .locator(".hero-copy .acorn-share-actions")
+        .isVisible();
+      const downloadVisible = await page
+        .locator(".hero-copy .acorn-dl-actions")
+        .isVisible();
+      const shareHintVisible = await page
+        .locator(".hero-copy .share-hint")
+        .isVisible();
+      await context.close();
+      return {
+        contextLabel,
+        mobileClass,
+        shareVisible,
+        downloadVisible,
+        shareHintVisible,
+      };
+    }
+
+    const desktopCtx = await browser.newContext({
+      viewport: { width: 1440, height: 900 },
+      userAgent: DESKTOP_UA,
+    });
+    const desktop = await heroCtaState("desktop 1440x900", desktopCtx);
+
+    if (desktop.mobileClass) {
+      errors.push(
+        "headless CTA: desktop UA should not set is-mobile-visitor on <html>"
+      );
+    }
+    if (desktop.shareVisible || desktop.shareHintVisible) {
+      errors.push(
+        "headless CTA: share CTA/hint must be hidden at 1440x900 with desktop UA"
+      );
+    }
+    if (!desktop.downloadVisible) {
+      errors.push(
+        "headless CTA: Mac/Windows download buttons must be visible on desktop"
+      );
+    }
+
+    const mobileCtx = await browser.newContext({
+      viewport: { width: 390, height: 844 },
+      userAgent: IPHONE_UA,
+      isMobile: true,
+      hasTouch: true,
+    });
+    const mobile = await heroCtaState("iPhone 390x844", mobileCtx);
+
+    if (!mobile.mobileClass) {
+      errors.push(
+        "headless CTA: iPhone UA should set is-mobile-visitor on <html>"
+      );
+    }
+    if (!mobile.shareVisible) {
+      errors.push(
+        "headless CTA: share CTA must be visible at 390x844 with iPhone UA"
+      );
+    }
+    if (mobile.downloadVisible) {
+      errors.push(
+        "headless CTA: download buttons must be hidden on iPhone UA"
+      );
+    }
+  } finally {
+    await browser.close();
+    server.close();
   }
 }
 
@@ -191,6 +330,8 @@ async function main() {
   } catch {
     errors.push(`${indexNowKey}.txt: IndexNow key file missing`);
   }
+
+  await assertCtaVisibility(errors);
 
   if (!errors.length) {
     for (const entry of PUBLIC_HTML) {
