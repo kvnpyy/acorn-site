@@ -6,5 +6,8 @@
     "sync-changelog": "node scripts/sync-changelog.mjs",
     "check": "node scripts/check-site.mjs",
     "test": "npm run check"
+  },
+  "devDependencies": {
+    "playwright": "1.49.0"
   }
 }

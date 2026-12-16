@@ -1,4 +1,116 @@
 (function () {
+  var SITE_URL = "https://useacorn.app/";
+  var SHARE_TITLE = "Acorn — Local meeting notes";
+  var SHARE_TEXT =
+    "Acorn runs on Mac and Windows. Install it from this link.";
+
+  var shareToast;
+  var shareToastTimer;
+
+  function ensureShareToast() {
+    if (shareToast) return shareToast;
+    shareToast = document.createElement("p");
+    shareToast.className = "acorn-share-toast";
+    shareToast.setAttribute("role", "status");
+    shareToast.setAttribute("aria-live", "polite");
+    document.body.appendChild(shareToast);
+    return shareToast;
+  }
+
+  function showShareToast(message) {
+    var toast = ensureShareToast();
+    toast.textContent = message;
+    toast.classList.add("is-on");
+    clearTimeout(shareToastTimer);
+    shareToastTimer = setTimeout(function () {
+      toast.classList.remove("is-on");
+    }, 3200);
+  }
+
+  function fallbackCopy(text) {
+    var area = document.createElement("textarea");
+    area.value = text;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.left = "-9999px";
+    document.body.appendChild(area);
+    area.select();
+    var ok = false;
+    try {
+      ok = document.execCommand("copy");
+    } catch (err) {}
+    document.body.removeChild(area);
+    return ok;
+  }
+
+  function shareUrl() {
+    if (/^\/r(\/|$)/.test(location.pathname)) {
+      return location.origin + location.pathname;
+    }
+    return SITE_URL;
+  }
+
+  function copySiteLink() {
+    var url = shareUrl();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(url).then(
+        function () {
+          return true;
+        },
+        function () {
+          return fallbackCopy(url);
+        }
+      );
+    }
+    return Promise.resolve(fallbackCopy(url));
+  }
+
+  function openShare() {
+    if (navigator.share) {
+      return navigator
+        .share({
+          title: SHARE_TITLE,
+          text: SHARE_TEXT,
+          url: shareUrl(),
+        })
+        .catch(function (err) {
+          if (err && err.name === "AbortError") return;
+          return copySiteLink().then(function (ok) {
+            if (ok) showShareToast("Link copied");
+          });
+        });
+    }
+    return copySiteLink().then(function (ok) {
+      if (ok) showShareToast("Link copied");
+    });
+  }
+
+  function isMobileVisitor() {
+    return document.documentElement.classList.contains("is-mobile-visitor");
+  }
+
+  var shareButtons = document.querySelectorAll("[data-acorn-share]");
+  for (var s = 0; s < shareButtons.length; s += 1) {
+    shareButtons[s].addEventListener("click", function () {
+      openShare();
+    });
+  }
+
+  if (isMobileVisitor()) {
+    var dlLinks = document.querySelectorAll('a[href*="/downloads/acorn-"]');
+    for (var d = 0; d < dlLinks.length; d += 1) {
+      (function (link) {
+        if (link.closest(".acorn-dl-cta") || link.closest(".acorn-dl-actions")) {
+          return;
+        }
+        link.addEventListener("click", function (e) {
+          e.preventDefault();
+          openShare();
+        });
+      })(dlLinks[d]);
+    }
+  }
+
   var header = document.querySelector(".site-header");
   if (header) {
     var onScroll = function () {
