@@ -17,6 +17,7 @@ const PUBLIC_HTML = [
   { file: "changelog.html", url: "https://useacorn.app/changelog" },
   { file: "privacy.html", url: "https://useacorn.app/privacy" },
   { file: "terms.html", url: "https://useacorn.app/terms" },
+  { file: "repedge.html", url: "https://useacorn.app/repedge" },
 ];
 
 const REQUIRED_META = [
