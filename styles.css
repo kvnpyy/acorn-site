@@ -495,7 +495,7 @@ h2 {
 .hero-pin {
   --hero-pad: clamp(2rem, 9vh, 5.5rem);
   grid-column: 2;
-  grid-row: 1 / span 2;
+  grid-row: 1;
   position: sticky;
   top: var(--header);
   z-index: 1;
@@ -1007,10 +1007,10 @@ h2 {
 }
 
 .cta-band h2 {
-  max-width: 10ch;
-  font-size: clamp(3rem, 1.5rem + 6vw, 7rem);
-  line-height: 0.95;
-  letter-spacing: -0.03em;
+  max-width: 12ch;
+  font-size: clamp(2.35rem, 1.25rem + 3.8vw, 3.75rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
 }
 
 .cta-band p {

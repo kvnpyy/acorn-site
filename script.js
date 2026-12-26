@@ -340,7 +340,7 @@
     },
   ];
 
-  i = 1;
+  var i = 1;
 
   function sleep(ms) {
     return new Promise(function (resolve) {
@@ -364,6 +364,8 @@
     await sleep(3800);
     var item = items[i % items.length];
     aEl.classList.remove("is-in");
+    aEl.textContent = "";
+    await sleep(360);
     await typeText(qEl, item.q);
     await sleep(280);
     aEl.classList.add("is-in");
