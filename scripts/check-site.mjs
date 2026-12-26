@@ -270,9 +270,6 @@ async function main() {
     }
   }
 
-  if (!indexHtml.includes('class="eyebrow">On this computer</')) {
-    errors.push('index.html: Live Ask panel should say "On this computer"');
-  }
   if (!indexHtml.includes("mobile-head.js")) {
     errors.push("index.html: missing mobile-head.js for mobile CTA detection");
   }

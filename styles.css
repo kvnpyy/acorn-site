@@ -439,6 +439,7 @@ h2 {
 
 .hero-scene {
   position: relative;
+  overflow: visible;
 }
 
 .hero-grid {
@@ -502,6 +503,10 @@ h2 {
   align-self: start;
   display: flex;
   align-items: flex-start;
+  justify-content: flex-end;
+  width: 100%;
+  min-width: 0;
+  max-height: calc(100svh - var(--header));
   height: calc(100svh - var(--header));
   padding: var(--hero-pad) 0 1.5rem;
   pointer-events: none;
@@ -511,7 +516,10 @@ h2 {
   --hero-p: 0;
   position: relative;
   width: 100%;
-  transform: scale(calc(1 - (var(--hero-p) * 0.1)));
+  max-width: 100%;
+  transform:
+    scale(calc(1 - (var(--hero-p) * 0.06)))
+    translateY(calc(var(--hero-p) * 2.25rem));
   transform-origin: right top;
 }
 
@@ -1007,10 +1015,10 @@ h2 {
 }
 
 .cta-band h2 {
-  max-width: 10ch;
-  font-size: clamp(3rem, 1.5rem + 6vw, 7rem);
-  line-height: 0.95;
-  letter-spacing: -0.03em;
+  max-width: 12ch;
+  font-size: clamp(2.35rem, 1.25rem + 3.8vw, 3.75rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
 }
 
 .cta-band p {
@@ -1703,6 +1711,10 @@ h2 {
     grid-row: auto;
   }
 
+  .hero-pin {
+    max-height: none;
+  }
+
   .hero-copy {
     padding: clamp(1.75rem, 4vh, 2.5rem) 0 2rem;
   }
@@ -1850,6 +1862,7 @@ h2 {
   .hero-pin {
     position: static;
     height: auto;
+    max-height: none;
   }
 
   .hero-stage,

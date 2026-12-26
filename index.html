@@ -21,7 +21,7 @@
     <link rel="preload" href="/images/acorn-icon.png" as="image" />
     <link rel="preload" href="/images/wordmark.png" as="image" />
     <link rel="preload" href="/images/poster.webp" as="image" />
-    <link rel="stylesheet" href="/styles.css?v=29" />
+    <link rel="stylesheet" href="/styles.css?v=32" />
     <script src="/mobile-head.js"></script>
     <link rel="alternate" type="application/atom+xml" title="Acorn changelog" href="/changelog.atom" />
     <meta property="og:site_name" content="Acorn" />
@@ -253,7 +253,6 @@
       <section class="hero-scene">
         <div class="wrap hero-grid">
           <div class="hero-copy">
-            <p class="kicker">Beta</p>
             <h1>Local meeting notes.<br /><em>Live Ask.</em></h1>
             <p class="lede">
               No bot in the call. Notes stay on your machine. AI via keys you
@@ -348,30 +347,30 @@
               Present in the room. Notes on the machine.
             </h2>
             <p class="statement-sub">
-              Most notetakers arrive as a bot, then keep a copy of the call. Acorn
-              listens from your computer, writes locally, and answers while the
+              Cloud notetakers join the call and keep their own copy. Acorn
+              captures from your computer, writes to disk, and answers while the
               conversation is still going.
             </p>
             <div class="props">
               <article class="prop">
                 <h3>No bot in the call</h3>
                 <p>
-                  Nobody else sees a notetaker join. Capture stays on your computer, so
-                  the meeting looks like a meeting.
+                  Zoom, Meet, Teams, or the room itself — other participants never
+                  see a notetaker tile.
                 </p>
               </article>
               <article class="prop">
-                <h3>Notes stay local</h3>
+                <h3>No Acorn account</h3>
                 <p>
-                  Transcripts and notes live on your device. There is no Acorn
-                  account, and nothing is uploaded to us in order to take notes.
+                  Sign in is optional for AI providers only. Capture and storage
+                  work without one.
                 </p>
               </article>
               <article class="prop">
-                <h3>Keys you control</h3>
+                <h3>Your provider keys</h3>
                 <p>
-                  When you want a summary or an answer, you connect a provider you
-                  already use. Acorn talks to it with your keys, not ours.
+                  Summaries and Live Ask use the model and API keys you connect.
+                  Acorn never stores credentials on our servers.
                 </p>
               </article>
             </div>
@@ -383,8 +382,7 @@
 
       <section class="wrap band split" aria-labelledby="during">
         <div class="split-head">
-          <p class="label">During the call</p>
-          <h2 id="during" class="reveal">In the meeting, not after it.</h2>
+          <h2 id="during" class="reveal">While the meeting is still live.</h2>
           <p class="statement-sub reveal">
             Decisions get made, then vanish into the next agenda item. Acorn is
             already writing — and you can ask before the room moves on.
@@ -394,30 +392,29 @@
           <article class="moment">
             <p class="time">11:04</p>
             <div>
-              <h3>The call starts. No one joins it.</h3>
+              <h3>Recording starts with the call.</h3>
               <p>
-                Acorn captures from your machine. Zoom, Google Meet, Teams,
-                or the room itself — the other people never see a bot.
+                System audio and your mic feed the transcript on this machine.
               </p>
             </div>
           </article>
           <article class="moment">
             <p class="time">11:18</p>
             <div>
-              <h3>Notes land on disk, not in a cloud copy.</h3>
+              <h3>Every line saves locally.</h3>
               <p>
-                The record is on this computer. You can read it later. We
-                cannot, because it never came to us.
+                Files stay where you put them. We never receive the transcript to
+                run note-taking.
               </p>
             </div>
           </article>
           <article class="moment">
             <p class="time">11:19</p>
             <div>
-              <h3>You ask, while it’s still live.</h3>
+              <h3>Live Ask in the sidebar.</h3>
               <p>
-                Who owns it? What did we just commit to? Live Ask answers from
-                the notes already on your computer.
+                Who owns it? What did we just commit to? Answers cite the
+                transcript you already have open.
               </p>
             </div>
           </article>
@@ -427,16 +424,14 @@
       <section class="band band-kraft" aria-labelledby="ask">
         <div class="wrap ask-stage">
           <div class="split-copy">
-            <p class="label">Mid-meeting</p>
-            <h2 id="ask" class="reveal">Live Ask, while the meeting is still live.</h2>
+            <h2 id="ask" class="reveal">Ask while the meeting runs.</h2>
             <p class="reveal">
-              Not a recap tomorrow. Not a bot reading the room back to a
-              server. A question, answered from notes that have not left this
-              computer.
+              Type a question mid-call. The reply quotes what was just said —
+              from the transcript on this machine.
             </p>
             <p class="reveal">
-              Bring your own model when you want one. The audio stays here
-              unless you send it.
+              Connect your own model and keys when you want richer answers. You
+              choose what, if anything, leaves the device.
             </p>
           </div>
           <div class="ask-visual" data-ask-frame>
@@ -446,7 +441,6 @@
               aria-live="polite"
               aria-label="Live Ask example"
             >
-              <p class="eyebrow">On this computer</p>
               <p class="q" data-q>What did we commit to before Friday?</p>
               <p class="a is-in" data-a>
                 Ship the API change. Ben owns it. Review is Monday, not this week.
@@ -494,7 +488,6 @@
       <section class="wrap band" aria-labelledby="start">
         <div class="start-head">
           <div>
-            <p class="label">Install</p>
             <h2 id="start" class="reveal">On this computer in a minute.</h2>
           </div>
           <p class="statement-sub reveal">
@@ -545,17 +538,16 @@
       <section class="wrap band" aria-labelledby="faq">
         <div class="faq-head">
           <h2 id="faq" class="reveal">Before you download.</h2>
-          <p class="label">Questions &amp; answers</p>
         </div>
         <div class="faq">
           <article class="reveal" id="faq-what">
             <h3>What is Acorn?</h3>
             <p>
               Acorn is a local meeting notes app for Mac and Windows. It
-              captures from your computer so no bot joins Zoom, Google Meet,
-              or Teams. Notes stay on this machine. Live Ask answers during
-              the meeting, using a model and keys you control. Built on
-              Anarlog (MIT).
+              captures from your computer so no bot joins Zoom, Google Meet, or
+              Teams. Notes stay on this machine. Live Ask answers during the
+              meeting with the model and keys you control. Built on Anarlog
+              (MIT).
             </p>
           </article>
           <article class="reveal" id="faq-bot">
@@ -664,7 +656,7 @@
               Acorn runs on Mac and Windows. Send yourself the link to install it there.
             </p>
           </div>
-          <p class="fine">v<span class="acorn-version">0.1.18</span> · Signed. Notes stay on this computer.</p>
+          <p class="fine">v<span class="acorn-version">0.1.18</span> · Signed installers for Mac and Windows.</p>
         </div>
       </section>
     </main>
@@ -688,6 +680,6 @@
         </nav>
       </div>
     </footer>
-    <script src="/script.js?v=23"></script>
+    <script src="/script.js?v=24"></script>
   </body>
 </html>
