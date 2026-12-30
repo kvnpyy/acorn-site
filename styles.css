@@ -1064,7 +1064,40 @@ h2 {
   outline-color: var(--cream);
 }
 
-.cta-mascot {
+.cta-mark {
+  position: absolute;
+  right: 0;
+  top: calc(-1 * var(--band-pad));
+  transform: translateY(-90%);
+  width: clamp(4.25rem, 7vw, 6.25rem);
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: default;
+  display: block;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cta-mark img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.cta-mark:focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: 4px;
+  border-radius: 0.35rem;
+}
+
+.cta-mark[hidden],
+.cta-squirrel-egg[hidden] {
+  display: none !important;
+}
+
+.cta-squirrel-egg {
   position: absolute;
   right: 0;
   top: calc(-1 * var(--band-pad));
@@ -1074,6 +1107,27 @@ h2 {
   display: block;
   user-select: none;
   pointer-events: none;
+}
+
+.cta-squirrel-egg.is-on {
+  animation: squirrel-peek 0.55s cubic-bezier(0.34, 1.4, 0.64, 1) both;
+}
+
+@keyframes squirrel-peek {
+  from {
+    opacity: 0;
+    transform: translateY(-90%) scale(0.72) rotate(-6deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(-90%) scale(1) rotate(0deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta-squirrel-egg.is-on {
+    animation: none;
+  }
 }
 
 /* Footer */
@@ -1836,7 +1890,11 @@ h2 {
     margin: 0;
   }
 
-  .cta-mascot {
+  .cta-mark {
+    width: 4rem;
+  }
+
+  .cta-squirrel-egg {
     width: 5rem;
   }
 }

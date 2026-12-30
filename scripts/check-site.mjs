@@ -199,6 +199,93 @@ async function assertCtaVisibility(errors) {
         "headless CTA: download buttons must be hidden on iPhone UA"
       );
     }
+
+  async function assertSquirrelEggState(page, label) {
+      await page.goto(`${base}/`, { waitUntil: "domcontentloaded" });
+      await page.waitForTimeout(200);
+
+      const before = await page.evaluate(() => {
+        const mark = document.querySelector("[data-acorn-egg]");
+        const squirrel = document.querySelector("[data-squirrel-egg]");
+        return {
+          markHidden: mark?.hidden ?? true,
+          markDisplay: mark ? getComputedStyle(mark).display : "none",
+          squirrelHidden: squirrel?.hidden ?? true,
+          squirrelDisplay: squirrel
+            ? getComputedStyle(squirrel).display
+            : "none",
+        };
+      });
+
+      const markVisibleBefore = await page
+        .locator("[data-acorn-egg]")
+        .isVisible();
+      const squirrelVisibleBefore = await page
+        .locator("[data-squirrel-egg]")
+        .isVisible();
+
+      if (before.squirrelDisplay !== "none" || squirrelVisibleBefore) {
+        errors.push(
+          `${label}: squirrel must be display:none and not visible before egg trigger`
+        );
+      }
+      if (before.markDisplay === "none" || !markVisibleBefore) {
+        errors.push(
+          `${label}: Acorn CTA mark must be visible before egg trigger`
+        );
+      }
+      if (before.squirrelHidden !== true) {
+        errors.push(`${label}: squirrel [hidden] must be true initially`);
+      }
+
+      for (let click = 0; click < 5; click += 1) {
+        await page.click("[data-acorn-egg]");
+      }
+      await page.waitForTimeout(400);
+
+      const after = await page.evaluate(() => {
+        const mark = document.querySelector("[data-acorn-egg]");
+        const squirrel = document.querySelector("[data-squirrel-egg]");
+        return {
+          markHidden: mark?.hidden ?? true,
+          markDisplay: mark ? getComputedStyle(mark).display : "none",
+          squirrelHidden: squirrel?.hidden ?? true,
+          squirrelDisplay: squirrel
+            ? getComputedStyle(squirrel).display
+            : "none",
+        };
+      });
+
+      const markVisibleAfter = await page.locator("[data-acorn-egg]").isVisible();
+      const squirrelVisibleAfter = await page
+        .locator("[data-squirrel-egg]")
+        .isVisible();
+
+      if (after.markDisplay !== "none" || markVisibleAfter) {
+        errors.push(
+          `${label}: Acorn CTA mark must be hidden after five clicks`
+        );
+      }
+      if (after.squirrelDisplay === "none" || !squirrelVisibleAfter) {
+        errors.push(
+          `${label}: squirrel must be visible after five clicks`
+        );
+      }
+      if (after.squirrelHidden !== false) {
+        errors.push(`${label}: squirrel [hidden] must be false after reveal`);
+      }
+      if (after.markHidden !== true) {
+        errors.push(`${label}: Acorn CTA mark [hidden] must be true after reveal`);
+      }
+    }
+
+    const eggCtx = await browser.newContext({
+      viewport: { width: 1440, height: 900 },
+      userAgent: DESKTOP_UA,
+    });
+    const eggPage = await eggCtx.newPage();
+    await assertSquirrelEggState(eggPage, "squirrel egg 1440x900");
+    await eggCtx.close();
   } finally {
     await browser.close();
     server.close();
