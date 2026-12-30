@@ -1092,9 +1092,9 @@ h2 {
   border-radius: 0.35rem;
 }
 
-.cta-mark.is-swapped {
-  opacity: 0;
-  pointer-events: none;
+.cta-mark[hidden],
+.cta-squirrel-egg[hidden] {
+  display: none !important;
 }
 
 .cta-squirrel-egg {

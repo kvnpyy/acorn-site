@@ -131,7 +131,7 @@
     function revealSquirrelEgg() {
       eggClicks = 0;
       clearTimeout(eggTimer);
-      eggTrigger.classList.add("is-swapped");
+      eggTrigger.hidden = true;
       eggSquirrel.hidden = false;
       eggSquirrel.classList.add("is-on");
       eggSquirrel.removeAttribute("aria-hidden");
