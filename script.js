@@ -120,6 +120,38 @@
     window.addEventListener("scroll", onScroll, { passive: true });
   }
 
+  var eggTrigger = document.querySelector("[data-acorn-egg]");
+  var eggSquirrel = document.querySelector("[data-squirrel-egg]");
+  if (eggTrigger && eggSquirrel) {
+    var eggClicks = 0;
+    var eggTimer = null;
+    var EGG_NEEDS = 5;
+    var EGG_WINDOW_MS = 2800;
+
+    function revealSquirrelEgg() {
+      eggClicks = 0;
+      clearTimeout(eggTimer);
+      eggTrigger.classList.add("is-swapped");
+      eggSquirrel.hidden = false;
+      eggSquirrel.classList.add("is-on");
+      eggSquirrel.removeAttribute("aria-hidden");
+    }
+
+    eggSquirrel.setAttribute("aria-hidden", "true");
+
+    eggTrigger.addEventListener("click", function () {
+      eggClicks += 1;
+      clearTimeout(eggTimer);
+      if (eggClicks >= EGG_NEEDS) {
+        revealSquirrelEgg();
+        return;
+      }
+      eggTimer = setTimeout(function () {
+        eggClicks = 0;
+      }, EGG_WINDOW_MS);
+    });
+  }
+
   var layoutMq = window.matchMedia("(min-width: 700px)");
   var motionMq = window.matchMedia("(prefers-reduced-motion: reduce)");
   var heroFrame = document.querySelector("[data-hero-frame]");
